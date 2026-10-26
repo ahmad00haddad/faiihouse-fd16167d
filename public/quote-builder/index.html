@@ -2794,7 +2794,7 @@ ${state.projectNotes?'— '+state.projectNotes+'<br>':''}
       </div>
     </div>
   </div>`;
-  document.getElementById('quoteModal').classList.add('show');
+  document.getElementById('quoteModal').classList.add('show'); applyDocMode();
   playSuccess();
   if(typeof confetti === 'function') {
     confetti({
