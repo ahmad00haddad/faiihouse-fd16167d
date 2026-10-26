@@ -1194,6 +1194,7 @@ a, button, input, select, textarea, .type-card, .equip-card, .region-card, .step
       <h3 class="ar-only">معاينة عرض السعر</h3>
       <h3 class="en-only">Price Offer Preview</h3>
       <div class="modal-actions">
+        <button class="btn-sm btn-ghost" id="btnInvoice" onclick="toggleInvoice()">🧾 <span class="ar-only">تحويل إلى فاتورة</span><span class="en-only">Convert to Invoice</span></button>
         <button class="btn-sm btn-gold" onclick="window.print()">🖨 Print / PDF</button>
         <button class="modal-close" onclick="closeModal()">×</button>
       </div>
@@ -2547,6 +2548,24 @@ window.resetCustom = function(key) {
   showPreview();
 }
 
+let invoiceMode=false;
+function applyDocMode(){
+  const doc=document.querySelector('#quotePreview .quote-doc'); if(!doc) return;
+  const t=doc.querySelector('.q-title'); if(t) t.textContent=invoiceMode?'INVOICE':'PRICE OFFER';
+  doc.querySelectorAll('.q-meta-block p').forEach(p=>{
+    const st=p.querySelector('strong'); if(!st) return;
+    if(st.textContent.trim().startsWith('Valid Until')||st.textContent.trim().startsWith('Due Date')){
+      st.textContent=invoiceMode?'Due Date:':'Valid Until:';
+    }
+    if(st.textContent.trim().startsWith('REF')||st.textContent.trim().startsWith('Invoice No')){
+      st.textContent=invoiceMode?'Invoice No:':'REF:';
+    }
+  });
+  const b=document.getElementById('btnInvoice');
+  if(b) b.innerHTML=invoiceMode?'📄 <span class="ar-only">رجوع لعرض السعر</span><span class="en-only">Back to Price Offer</span>':'🧾 <span class="ar-only">تحويل إلى فاتورة</span><span class="en-only">Convert to Invoice</span>';
+  document.title=(invoiceMode?'Invoice':'Price Offer')+' — Faii House';
+}
+function toggleInvoice(){ invoiceMode=!invoiceMode; applyDocMode(); }
 function showPreview() {
   if(!state.projectType){ showInlineAlert('يرجى اختيار نوع المشروع أولاً','Please select a project type first.'); return; }
   
