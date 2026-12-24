@@ -4,45 +4,46 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Reveal from "@/components/Reveal";
 import LazyImage from "@/components/LazyImage";
-import { type PortCategory, defaultContent } from "@/data/site";
+import type { PortCategory, SiteContent } from "@/data/site";
+import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { useSiteContent } from "@/hooks/use-site-content";
 import { ExternalLink } from "lucide-react";
 
+const genres = { film: "فيلم قصير", documentary: "وثائقي", ads: "إعلان" } as const;
+
 export const Route = createFileRoute("/portfolio")({
   component: PortfolioPage,
-  head: () => ({
-    meta: [
-      { title: "أعمالنا — Faii House" },
-      { name: "description", content: "معرض أعمال فَيّ هاوس — أفلام قصيرة، وثائقيات وإعلانات سينمائية." },
-      { property: "og:title", content: "أعمالنا — Faii House" },
-      { property: "og:description", content: "معرض أعمال فَيّ هاوس — أفلام قصيرة، وثائقيات وإعلانات سينمائية." },
-      { property: "og:url", content: "https://faiihouse.lovable.app/portfolio" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://faiihouse.lovable.app/portfolio" },
-    ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "ItemList",
-          itemListElement: defaultContent.portfolio.slice(0, 12).map((p, i) => ({
-            "@type": "ListItem",
-            position: i + 1,
-            item: {
-              "@type": "VideoObject",
-              name: p.title,
-              description: `${p.title} — ${p.category}`,
-              thumbnailUrl: p.image,
-              uploadDate: "2024-01-01",
-              contentUrl: p.behance ?? "https://www.behance.net/faiihouse",
-            },
-          })),
-        }),
-      },
-    ],
-  }),
+  head: ({ matches }) => {
+    const root = matches[0]; // root route, loads the site content
+    const works = (root?.loaderData as { content?: SiteContent } | undefined)?.content?.portfolio ?? [];
+    return {
+      ...pageMeta({
+        path: "/portfolio",
+        title: "أعمالنا: إعلانات، أفلام ووثائقيات من الأردن | Faii House",
+        description:
+          "معرض أعمال فَيّ هاوس: أفلام قصيرة، وثائقيات، وإعلانات لعلامات تجارية ومؤسسات في الأردن.",
+      }),
+      scripts: works.length
+        ? [
+            jsonLd({
+              "@type": "ItemList",
+              name: "أعمال فَيّ هاوس",
+              itemListElement: works.map((p, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                item: {
+                  "@type": "CreativeWork",
+                  name: p.title,
+                  genre: genres[p.category],
+                  image: absoluteUrl(p.image),
+                  url: p.behance || "https://www.behance.net/faiihouse",
+                },
+              })),
+            }),
+          ]
+        : [],
+    };
+  },
 });
 
 const filters: { id: PortCategory; label: string }[] = [

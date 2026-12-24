@@ -12,6 +12,9 @@ import {
 import SmoothScroll from "@/components/SmoothScroll";
 import PageTransition from "@/components/PageTransition";
 import MagneticCursor from "@/components/MagneticCursor";
+import { defaultContent } from "@/data/site";
+import { loadInitialSiteContent } from "@/hooks/use-site-content";
+import { SITE_URL, businessRef, businessSchema, jsonLd, pageMeta } from "@/lib/seo";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -72,52 +75,49 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Faii House — شركة إنتاج سينمائي" },
-      { name: "description", content: "فَيّ هاوس — شركة إنتاج سينمائي من إربد، الأردن. أفلام، إعلانات سينمائية، وثائقيات وتلوين سينمائي." },
-      { name: "author", content: "Faii House" },
-      { property: "og:title", content: "Faii House — شركة إنتاج سينمائي" },
-      { property: "og:description", content: "فَيّ هاوس — شركة إنتاج سينمائي من إربد، الأردن. أفلام، إعلانات سينمائية، وثائقيات وتلوين سينمائي." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Faii House — شركة إنتاج سينمائي" },
-      { name: "twitter:description", content: "فَيّ هاوس — شركة إنتاج سينمائي من إربد، الأردن. أفلام، إعلانات سينمائية، وثائقيات وتلوين سينمائي." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/38db9503-92cf-45ef-aaa9-1eb7830e75cc" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/38db9503-92cf-45ef-aaa9-1eb7830e75cc" },
-    ],
-    links: [
-      { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico" },
-    ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "LocalBusiness",
-          "@id": "https://faiihouse.lovable.app/#business",
-          name: "Faii House",
-          alternateName: "فَيّ هاوس",
-          description:
-            "شركة إنتاج سينمائي من إربد، الأردن — أفلام، إعلانات سينمائية، وثائقيات وتلوين سينمائي.",
-          url: "https://faiihouse.lovable.app",
-          image: "https://faiihouse.lovable.app/favicon.ico",
-          telephone: "+962-7-0000-0000",
-          priceRange: "$$",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Irbid",
-            addressCountry: "JO",
-          },
-          areaServed: "JO",
-          sameAs: ["https://www.behance.net/faiihouse"],
+  loader: async () => ({ content: await loadInitialSiteContent() }),
+  staleTime: Infinity,
+  head: ({ loaderData }) => {
+    const base = pageMeta({
+      path: "/",
+      title: "Faii House | فَيّ هاوس — إنتاج سينمائي في الأردن",
+      description:
+        "فَيّ هاوس فريق إنتاج سينمائي من إربد، الأردن: تصوير فيديو، إخراج، إدارة تصوير، إعلانات، وثائقيات، مونتاج وتلوين.",
+    });
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        // og:url and canonical belong to each page, so they are not set here.
+        ...base.meta.filter((m) => !("property" in m && m.property === "og:url")),
+        { name: "author", content: "Faii House" },
+        { property: "og:type", content: "website" },
+        { property: "og:site_name", content: "Faii House" },
+        { property: "og:locale", content: "ar_JO" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [
+        { rel: "stylesheet", href: appCss },
+        { rel: "icon", href: "/favicon.ico" },
+      ],
+      scripts: [
+        jsonLd({
+          "@graph": [
+            businessSchema(loaderData?.content ?? defaultContent),
+            {
+              "@type": "WebSite",
+              "@id": `${SITE_URL}/#website`,
+              url: `${SITE_URL}/`,
+              name: "Faii House",
+              alternateName: "فَيّ هاوس",
+              inLanguage: "ar",
+              publisher: businessRef,
+            },
+          ],
         }),
-      },
-    ],
-  }),
+      ],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,

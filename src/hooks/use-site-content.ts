@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { getRouteApi } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { defaultContent, type SiteContent } from "@/data/site";
 import { resolveAsset } from "@/lib/resolve-asset";
@@ -71,7 +72,34 @@ async function fetchSiteContent(): Promise<SiteContent> {
   return merged;
 }
 
+const SSR_TIMEOUT_MS = 2500;
+
+/**
+ * Loads the saved content for the first render (root route loader), so crawlers
+ * that do not run JavaScript see the real works and services, not placeholders.
+ * Never throws and never blocks the page longer than SSR_TIMEOUT_MS.
+ */
+export async function loadInitialSiteContent(): Promise<SiteContent> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      fetchSiteContent(),
+      new Promise<SiteContent>((resolve) => {
+        timer = setTimeout(() => resolve(defaultContent), SSR_TIMEOUT_MS);
+      }),
+    ]);
+  } catch (error) {
+    console.error("[site-content] initial load failed", error);
+    return defaultContent;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const rootApi = getRouteApi("__root__");
+
 export function useSiteContent(): SiteContent {
+  const initial = rootApi.useLoaderData()?.content ?? defaultContent;
   const qc = useQueryClient();
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => { setHydrated(true); }, []);
@@ -83,7 +111,7 @@ export function useSiteContent(): SiteContent {
     enabled: hydrated,
     refetchOnMount: "always",
     refetchOnWindowFocus: true,
-    placeholderData: hydrated ? (readCache() ?? defaultContent) : defaultContent,
+    placeholderData: initial,
     initialData: undefined,
   });
 
@@ -132,5 +160,5 @@ export function useSiteContent(): SiteContent {
     };
   }, [qc, hydrated]);
 
-  return (hydrated ? (data ?? defaultContent) : defaultContent);
+  return hydrated ? (data ?? initial) : initial;
 }

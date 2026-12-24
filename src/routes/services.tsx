@@ -4,24 +4,21 @@ import SiteFooter from "@/components/SiteFooter";
 import Reveal from "@/components/Reveal";
 import BudgetCalculatorWidget from "@/components/BudgetCalculatorWidget";
 import { useSiteContent } from "@/hooks/use-site-content";
+import { servicePages } from "@/data/service-pages";
 import { Film, Megaphone, Palette, Camera, Lightbulb, Music, ArrowLeft, type LucideIcon } from "lucide-react";
 
 const iconMap: Record<string, LucideIcon> = { Film, Megaphone, Palette, Camera, Lightbulb, Music };
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/services")({
   component: ServicesPage,
-  head: () => ({
-    meta: [
-      { title: "خدماتنا — Faii House" },
-      { name: "description", content: "إنتاج أفلام قصيرة، إعلانات سينمائية، تلوين، تصوير فوتوغرافي، ورش عمل وموسيقى تصويرية." },
-      { property: "og:title", content: "خدماتنا — Faii House" },
-      { property: "og:description", content: "إنتاج أفلام قصيرة، إعلانات سينمائية، تلوين، تصوير فوتوغرافي، ورش عمل وموسيقى تصويرية." },
-      { property: "og:url", content: "https://faiihouse.lovable.app/services" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://faiihouse.lovable.app/services" },
-    ],
-  }),
+  head: () =>
+    pageMeta({
+      path: "/services",
+      title: "خدمات التصوير والإخراج والمونتاج في الأردن | Faii House",
+      description:
+        "تصوير فيديو، إخراج، مدير تصوير DOP، إعلانات، وثائقيات، مونتاج وتلوين سينمائي. فَيّ هاوس من إربد وبتشتغل بكل الأردن.",
+    }),
 });
 
 function ServicesPage() {
@@ -70,6 +67,29 @@ function ServicesPage() {
               </Reveal>
             );
           })}
+        </div>
+      </section>
+
+      <section className="pb-24 px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto">
+          <Reveal>
+            <h2 className="font-display text-3xl md:text-5xl text-foreground mb-10">على مين بتدوّر؟</h2>
+          </Reveal>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {servicePages.map((p) => (
+              <Link
+                key={p.slug}
+                to="/services/$slug"
+                params={{ slug: p.slug }}
+                className="group rounded-2xl border border-border bg-surface p-6 hover:border-primary transition-all"
+              >
+                <h3 className="text-lg text-foreground group-hover:text-primary transition-colors">{p.nav}</h3>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm text-primary">
+                  التفاصيل <ArrowLeft size={14} />
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

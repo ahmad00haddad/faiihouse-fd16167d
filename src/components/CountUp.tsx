@@ -14,17 +14,12 @@ export default function CountUp({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [display, setDisplay] = useState<string>(() => {
-    // Start at 0 but keep prefix/suffix shape
-    const match = value.match(/(\D*)(\d+)(\D*)/);
-    if (!match) return value;
-    return `${match[1]}0${match[3]}`;
-  });
+  const [display, setDisplay] = useState<string>(value); // real number in server HTML
   const started = useRef(false);
 
   useEffect(() => {
     const match = value.match(/(\D*)(\d+)(\D*)/);
-    if (!match) {
+    if (!match || started.current) {
       setDisplay(value);
       return;
     }
@@ -33,6 +28,8 @@ export default function CountUp({
 
     const el = ref.current;
     if (!el) return;
+    setDisplay(`${prefix}0${suffix}`);
+    let raf = 0;
 
     const obs = new IntersectionObserver(
       (entries) => {
@@ -45,9 +42,9 @@ export default function CountUp({
               const eased = 1 - Math.pow(1 - t, 3);
               const current = Math.round(target * eased);
               setDisplay(`${prefix}${current}${suffix}`);
-              if (t < 1) requestAnimationFrame(tick);
+              if (t < 1) raf = requestAnimationFrame(tick);
             };
-            requestAnimationFrame(tick);
+            raf = requestAnimationFrame(tick);
             obs.unobserve(el);
           }
         });
@@ -55,7 +52,10 @@ export default function CountUp({
       { threshold: 0.6, rootMargin: "0px 0px -10% 0px" },
     );
     obs.observe(el);
-    return () => obs.disconnect();
+    return () => {
+      obs.disconnect();
+      cancelAnimationFrame(raf);
+    };
   }, [value, duration]);
 
   return (

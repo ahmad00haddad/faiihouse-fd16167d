@@ -6,18 +6,17 @@ import SiteFooter from "@/components/SiteFooter";
 import Reveal from "@/components/Reveal";
 import { submitJobApplication } from "@/lib/leads.functions";
 import { Send, Check, ArrowUpLeft, Camera, Edit3, Film, Sparkles } from "lucide-react";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/jobs")({
   component: JobsPage,
-  head: () => ({
-    meta: [
-      { title: "انضم لفريقنا — Faii House" },
-      { name: "description", content: "فرص العمل في فَيّ هاوس — انضم لفريق سينمائي شغوف." },
-      { property: "og:title", content: "انضم لفريقنا — Faii House" },
-      { property: "og:url", content: "https://faiihouse.lovable.app/jobs" },
-    ],
-    links: [{ rel: "canonical", href: "https://faiihouse.lovable.app/jobs" }],
-  }),
+  head: () =>
+    pageMeta({
+      path: "/jobs",
+      title: "انضم لفريق تصوير وإنتاج في إربد | Faii House",
+      description:
+        "فرص الانضمام لفريق فَيّ هاوس: مصورين، محرري فيديو، كتّاب إعلانات، ومصممي صوت في الأردن.",
+    }),
 });
 
 type FormState = {

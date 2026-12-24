@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-const BASE_URL = "https://faiihouse.lovable.app";
+import { servicePages } from "@/data/service-pages";
+import { SITE_URL as BASE_URL } from "@/lib/seo";
 
 interface SitemapEntry {
   path: string;
@@ -18,6 +19,12 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/about", changefreq: "monthly", priority: "0.8" },
           { path: "/portfolio", changefreq: "weekly", priority: "0.9" },
           { path: "/services", changefreq: "monthly", priority: "0.8" },
+          ...servicePages.map((p) => ({
+            path: `/services/${p.slug}`,
+            changefreq: "monthly" as const,
+            priority: "0.9",
+          })),
+          { path: "/quote-builder/index.html", changefreq: "monthly", priority: "0.8" },
           { path: "/contact", changefreq: "monthly", priority: "0.7" },
           { path: "/jobs", changefreq: "monthly", priority: "0.6" },
         ];

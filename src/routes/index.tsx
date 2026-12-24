@@ -7,25 +7,25 @@ import SplitText from "@/components/SplitText";
 import CountUp from "@/components/CountUp";
 import LazyImage from "@/components/LazyImage";
 import { useSiteContent } from "@/hooks/use-site-content";
+import { pageMeta } from "@/lib/seo";
 
 const slide1 = "/faii/slide1.webp";
 const banner = "/faii/baner.webp";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
-  head: () => ({
-    meta: [
-      { title: "Faii House — شركة إنتاج سينمائي من الأردن" },
-      { name: "description", content: "فَيّ هاوس — شركة إنتاج سينمائي من إربد. أفلام، إعلانات سينمائية، وثائقيات وتلوين سينمائي." },
-      { property: "og:title", content: "Faii House — شركة إنتاج سينمائي من الأردن" },
-      { property: "og:description", content: "فَيّ هاوس — شركة إنتاج سينمائي من إربد. أفلام، إعلانات سينمائية، وثائقيات وتلوين سينمائي." },
-      { property: "og:url", content: "https://faiihouse.lovable.app/" },
-    ],
-    links: [
-      { rel: "preload", as: "image", href: slide1, fetchPriority: "high" },
-      { rel: "canonical", href: "https://faiihouse.lovable.app/" },
-    ],
-  }),
+  head: () => {
+    const seo = pageMeta({
+      path: "/",
+      title: "Faii House | فَيّ هاوس — تصوير وإخراج وإنتاج فيديو في إربد والأردن",
+      description:
+        "فريق إنتاج سينمائي من إربد، الأردن. مصور فيديو، مخرج، ومدير تصوير لإعلانك، فيلمك، أو الوثائقي، مع مونتاج وتلوين سينمائي.",
+    });
+    return {
+      ...seo,
+      links: [...seo.links, { rel: "preload", as: "image", href: slide1, fetchPriority: "high" as const }],
+    };
+  },
 });
 
 
@@ -224,7 +224,7 @@ function HomePage() {
             <div className="text-center mb-12">
               <div className="text-xs tracking-[0.35em] text-primary mb-3">— TRUSTED BY</div>
               <h2 className="font-display text-3xl md:text-5xl text-foreground">شركاء النجاح</h2>
-              <p className="mt-3 text-sm text-muted-foreground">+140 علامة تجارية وثقت بنا</p>
+              <p className="mt-3 text-sm text-muted-foreground">علامات تجارية ومؤسسات وثقت فينا</p>
             </div>
           </Reveal>
 

@@ -2,13 +2,14 @@ import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 const logo = "/faii/logo-white.png";
 import { useSiteContent } from "@/hooks/use-site-content";
+import { servicePages } from "@/data/service-pages";
 
 export default function SiteFooter() {
   const { contact } = useSiteContent();
   return (
     <footer className="relative mt-32 border-t border-border bg-surface/40">
       <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-l from-transparent via-primary/50 to-transparent" />
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-16 grid gap-10 md:grid-cols-4">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-16 grid gap-10 md:grid-cols-5">
         <div className="md:col-span-2">
           <img src={logo} alt="Faii House" className="h-12 w-auto mb-4" />
           <p className="text-muted-foreground max-w-md leading-relaxed">
@@ -41,6 +42,19 @@ export default function SiteFooter() {
             <li><Link to="/services" className="hover:text-primary transition-colors">خدماتنا</Link></li>
             <li><Link to="/portfolio" className="hover:text-primary transition-colors">أعمالنا</Link></li>
             <li><Link to="/jobs" className="hover:text-primary transition-colors">انضم لنا</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="text-sm tracking-[0.25em] text-primary mb-4">خدمات</h4>
+          <ul className="space-y-2 text-muted-foreground">
+            {servicePages.map((p) => (
+              <li key={p.slug}>
+                <Link to="/services/$slug" params={{ slug: p.slug }} className="hover:text-primary transition-colors">
+                  {p.nav}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 

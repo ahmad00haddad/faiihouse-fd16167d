@@ -7,19 +7,17 @@ import Reveal from "@/components/Reveal";
 import { useSiteContent } from "@/hooks/use-site-content";
 import { submitContactMessage } from "@/lib/leads.functions";
 import { Mail, MapPin, Phone, Instagram, Facebook, Linkedin, Send, Check } from "lucide-react";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
-  head: () => ({
-    meta: [
-      { title: "تواصل معنا — Faii House" },
-      { name: "description", content: "تواصل مع فَيّ هاوس — شركة الإنتاج السينمائي في إربد، الأردن." },
-      { property: "og:title", content: "تواصل معنا — Faii House" },
-      { property: "og:description", content: "تواصل مع فَيّ هاوس — شركة الإنتاج السينمائي في إربد، الأردن." },
-      { property: "og:url", content: "https://faiihouse.lovable.app/contact" },
-    ],
-    links: [{ rel: "canonical", href: "https://faiihouse.lovable.app/contact" }],
-  }),
+  head: () =>
+    pageMeta({
+      path: "/contact",
+      title: "احجز مصور أو مخرج في إربد والأردن | تواصل مع Faii House",
+      description:
+        "احكي مع فَيّ هاوس لحجز تصوير فيديو، مخرج، أو مدير تصوير في إربد، عمّان، وكل الأردن. هاتف، إيميل، ونموذج تواصل.",
+    }),
 });
 
 function ContactPage() {

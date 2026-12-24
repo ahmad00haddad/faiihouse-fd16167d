@@ -8,19 +8,17 @@ import { useSiteContent } from "@/hooks/use-site-content";
 const banner = "/faii/baner.webp";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
   component: AboutPage,
-  head: () => ({
-    meta: [
-      { title: "عن فَيّ — Faii House" },
-      { name: "description", content: "فَيّ هاوس — شركة إنتاج سينمائي من إربد. قصة، رؤية، وأصدقاء يصنعون الصورة." },
-      { property: "og:title", content: "عن فَيّ — Faii House" },
-      { property: "og:description", content: "فَيّ هاوس — شركة إنتاج سينمائي من إربد. قصة، رؤية، وأصدقاء يصنعون الصورة." },
-      { property: "og:url", content: "https://faiihouse.lovable.app/about" },
-    ],
-    links: [{ rel: "canonical", href: "https://faiihouse.lovable.app/about" }],
-  }),
+  head: () =>
+    pageMeta({
+      path: "/about",
+      title: "عن فَيّ هاوس — فريق إنتاج سينمائي من إربد | Faii House",
+      description:
+        "فَيّ هاوس فريق مصورين وصنّاع أفلام من إربد، الأردن، أسسه مدير التصوير والمخرج أحمد حداد. تعرّف على قصتنا ورؤيتنا.",
+    }),
 });
 
 function ManifestoParagraph({ text }: { text: string }) {
@@ -147,6 +145,27 @@ function AboutPage() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Founder */}
+      <section className="pb-20 px-6 lg:px-10">
+        <div className="max-w-5xl mx-auto">
+          <Reveal>
+            <div className="text-xs tracking-[0.35em] text-primary mb-3">— FOUNDER</div>
+            <h2 className="font-display text-2xl md:text-3xl text-foreground mb-4">أحمد حداد</h2>
+            <p className="text-muted-foreground leading-relaxed max-w-2xl">
+              مؤسس فَيّ هاوس، مدير تصوير (DOP) ومخرج ومصور سينمائي من إربد.{" "}
+              <a
+                href="https://ahmadhaddad.lovable.app"
+                target="_blank"
+                rel="noopener"
+                className="text-primary hover:underline"
+              >
+                شوف موقعه وأعماله
+              </a>
+            </p>
+          </Reveal>
         </div>
       </section>
 

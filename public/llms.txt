@@ -1,15 +1,33 @@
-# Faii House
+# Faii House (فَيّ هاوس)
 
-> شركة إنتاج سينمائي في الأردن — نصنع أفلامًا وإعلانات ووثائقيات تحكي قصصًا حقيقية بلغة بصرية سينمائية.
+> فريق إنتاج سينمائي من إربد، الأردن: تصوير فيديو، إخراج، إدارة تصوير (DOP)، إعلانات، وثائقيات، مونتاج وتلوين سينمائي.
+> Faii House is a film and video production team based in Irbid, Jordan, working across the country: videography, directing, cinematography, commercials, documentaries, editing and color grading.
 
-Faii House هي شركة إنتاج سينمائي شبابية تقدم خدمات كاملة من التطوير والإخراج والتصوير إلى المونتاج والتلوين والصوت.
+- المؤسس / Founder: أحمد حداد (Ahmad Haddad), مدير تصوير ومخرج / director of photography and director — https://ahmadhaddad.lovable.app
+- الموقع / Location: إربد، الأردن / Irbid, Jordan
+- الهاتف / Phone: +962 79 925 6345
+- البريد / Email: faii.house.jo@gmail.com
+
+## Services
+
+- [مصور فيديو / Videographer](https://faiihouse.lovable.app/services/videographer): إعلانات، فعاليات، ووثائقيات.
+- [مخرج / Director](https://faiihouse.lovable.app/services/director): إخراج إعلانات، أفلام قصيرة، ووثائقيات.
+- [مدير تصوير / Director of photography](https://faiihouse.lovable.app/services/director-of-photography): كاميرا وإضاءة، مع طاقمك أو طاقمنا.
+- [مونتاج وتلوين / Editing and color grading](https://faiihouse.lovable.app/services/editing-color-grading): مونتاج وتلوين على DaVinci Resolve.
 
 ## Pages
 
-- [الرئيسية](/): نظرة عامة على أعمالنا وشوريل 2025.
-- [عن فَيّ](/about): من نحن، رحلتنا، وفريقنا.
-- [الخدمات](/services): الأفلام، الإعلانات، الوثائقيات، التصوير، المونتاج، والتلوين.
-- [أعمالنا](/portfolio): أحدث المشاريع وعملاؤنا.
-- [احسب تسعيرة مشروعك](/quote-builder/index.html): حاسبة تفاعلية لتقدير تكلفة المشروع.
-- [تواصل معنا](/contact): طرق التواصل والحجز.
-- [انضم لنا](/jobs): فرص العمل الحالية.
+- [الرئيسية / Home](https://faiihouse.lovable.app/)
+- [عن فَيّ / About](https://faiihouse.lovable.app/about)
+- [كل الخدمات / All services](https://faiihouse.lovable.app/services)
+- [أعمالنا / Portfolio](https://faiihouse.lovable.app/portfolio)
+- [حاسبة تكلفة التصوير / Price calculator](https://faiihouse.lovable.app/quote-builder/index.html)
+- [تواصل معنا / Contact](https://faiihouse.lovable.app/contact)
+- [انضم لنا / Jobs](https://faiihouse.lovable.app/jobs)
+
+## Profiles
+
+- [Behance](https://www.behance.net/faiihouse)
+- [Instagram](https://www.instagram.com/faii.house/)
+- [Facebook](https://www.facebook.com/faii.house.jo)
+- [LinkedIn](https://www.linkedin.com/company/faiihouse/)
