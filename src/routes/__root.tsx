@@ -98,7 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ],
       links: [
         { rel: "stylesheet", href: appCss },
-        { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/AFJeddah-ar.woff2", crossOrigin: "anonymous" as const },
+        { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/SFMada-ar.woff2", crossOrigin: "anonymous" as const },
         { rel: "icon", href: "/favicon.ico" },
       ],
       scripts: [

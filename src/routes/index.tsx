@@ -65,7 +65,6 @@ function HomePage() {
         <div className="relative flex-1 flex flex-col justify-between w-full max-w-[1600px] mx-auto px-6 lg:px-16 pt-28 lg:pt-32 pb-8 lg:pb-11">
           <Sign
             as="h1"
-            animate
             className="sign-hero"
             parts={[
               { text: hero.title1 },

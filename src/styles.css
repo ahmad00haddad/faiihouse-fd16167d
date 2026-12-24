@@ -5,10 +5,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @font-face {
-  font-family: "Jeddah";
-  src: url("/fonts/AFJeddah-ar.woff2") format("woff2");
-  /* Arabic only, Latin falls through to LostSignal */
-  unicode-range: U+0600-06FF;
+  font-family: "SF Mada";
+  src: url("/fonts/SFMada-ar.woff2") format("woff2");
+  /* Arabic and its word space only, Latin falls through to LostSignal */
+  unicode-range: U+0020, U+0600-06FF;
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -23,7 +23,7 @@
 }
 
 @theme inline {
-  --font-display: "Jeddah", "LostSignal", serif;
+  --font-display: "SF Mada", "LostSignal", serif;
   --font-sans: system-ui, sans-serif;
 
   --color-cream: var(--cream);
@@ -571,60 +571,25 @@ html.lenis, html.lenis body { height: auto; }
 
 body { overflow-x: clip; }
 
-@property --shade {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 1;
-}
-
-/* Painted letter: a thin gap, then a brick shade falling down-left ("الفيء"). */
+/* Plain lettering: no shade, no wear. The grain lives on the pictures and page, not on the words. */
 .sign,
 h1.font-display,
 h2.font-display {
-  --s: calc(var(--shade) * 0.0085em);
-  --cut: var(--background);
   font-family: var(--font-display);
   font-weight: 400;
   letter-spacing: 0;
   color: var(--cream);
-  text-shadow:
-    calc(var(--s) * -1) var(--s) 0 var(--cut),
-    calc(var(--s) * -2) calc(var(--s) * 2) 0 var(--cut),
-    calc(var(--s) * -3) calc(var(--s) * 3) 0 var(--cut),
-    calc(var(--s) * -4) calc(var(--s) * 4) 0 var(--brick),
-    calc(var(--s) * -5) calc(var(--s) * 5) 0 var(--brick),
-    calc(var(--s) * -6) calc(var(--s) * 6) 0 var(--brick),
-    calc(var(--s) * -7) calc(var(--s) * 7) 0 var(--brick),
-    calc(var(--s) * -8) calc(var(--s) * 8) 0 var(--brick),
-    calc(var(--s) * -9) calc(var(--s) * 9) 0 var(--brick),
-    calc(var(--s) * -10) calc(var(--s) * 10) 0 var(--brick),
-    calc(var(--s) * -11) calc(var(--s) * 11) 0 var(--brick),
-    calc(var(--s) * -12) calc(var(--s) * 12) 0 var(--brick),
-    calc(var(--s) * -13) calc(var(--s) * 13) 0 var(--brick);
 }
 h1.font-display, h2.font-display { line-height: 1.25; }
-/* Worn paint: a few flecks, never enough to hurt reading. */
-.sign-paint {
-  display: inline-block;
-  padding: 0.12em 0.04em 0.3em 0.16em;
-  margin: -0.12em -0.04em -0.3em -0.16em;
-  -webkit-mask: url("/faii/paint-mask.webp") 0 0 / 600px;
-          mask: url("/faii/paint-mask.webp") 0 0 / 600px;
-}
-.sign-in { animation: shadeFall 0.9s 0.25s var(--ease-cinematic) backwards; }
-@keyframes shadeFall { from { --shade: 0; } }
 
-.sign-hero { font-size: clamp(3rem, min(16.4vw, 13svh), 7rem); line-height: 1.1; }
+.sign-hero { font-size: clamp(2.2rem, min(11.3vw, 11svh), 6rem); line-height: 1.1; }
 .sign-section { font-size: clamp(3.2rem, 7.8vw, 7rem); line-height: 1.1; }
 @media (min-width: 1024px) {
-  .sign-hero { font-size: clamp(5rem, min(9.9vw, 17.5svh), 11.5rem); }
+  .sign-hero { font-size: clamp(4.4rem, min(8.4vw, 15svh), 10rem); }
 }
 .sign-small {
   font-size: clamp(1.35rem, 2.35vw, 2.3rem);
   line-height: 1.2;
-  text-shadow:
-    -1px 1px 0 var(--background), -2px 2px 0 var(--background),
-    -3px 3px 0 var(--brick), -4px 4px 0 var(--brick);
 }
 
 /* Enamel plaque buttons and tags */
@@ -640,9 +605,9 @@ h1.font-display, h2.font-display { line-height: 1.25; }
   font-size: 1.7rem;
   line-height: 1.25;
   white-space: nowrap;
-  transition: filter 0.3s var(--ease-cinematic), box-shadow 0.3s var(--ease-cinematic);
+  transition: filter 0.3s var(--ease-cinematic);
 }
-.plaque::after {
+.plaque-line::after {
   content: "";
   position: absolute;
   inset: 5px;
@@ -651,10 +616,10 @@ h1.font-display, h2.font-display { line-height: 1.25; }
   opacity: 0.75;
   pointer-events: none;
 }
-.plaque:hover { filter: brightness(1.08); box-shadow: -5px 5px 0 oklch(0 0 0 / 0.55); }
+.plaque:hover { filter: brightness(1.08); }
 .plaque:focus-visible, .work-tile:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
 .plaque-small { font-size: 1.3rem; padding: 0.3rem 1.2rem 0.6rem; }
-.plaque-small::after { inset: 4px; border-width: 1px; }
+.plaque-small.plaque-line::after { inset: 4px; border-width: 1px; }
 .plaque-orange { background: var(--primary); color: var(--primary-foreground); }
 .plaque-brick { background: var(--brick); color: var(--cream); }
 .plaque-petrol { background: var(--petrol); color: var(--cream); }
@@ -764,10 +729,9 @@ h1.font-display, h2.font-display { line-height: 1.25; }
 }
 @media (max-width: 1023px) { .eclipse { --r: 40vw; } }
 .eclipse .stock { opacity: 0.08; }
-.eclipse .sign { --cut: #23130e; }
 
 @media (prefers-reduced-motion: reduce) {
-  .film-grain, .sign-in { animation: none; }
+  .film-grain { animation: none; }
   .work-still { transition: none !important; }
 }
 
