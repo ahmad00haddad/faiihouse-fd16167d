@@ -6,6 +6,9 @@ import { adminVerify, adminLogout } from "@/lib/admin-auth.functions";
 import { listContactMessages, listJobApplications } from "@/lib/leads.functions";
 import { getSiteContent, updateSiteContent } from "@/lib/site-content.functions";
 import { uploadImage } from "@/lib/upload.functions";
+import { removePushSubscription } from "@/lib/push.functions";
+import { currentSubscription } from "@/lib/push-client";
+import PushToggle from "@/components/PushToggle";
 import { defaultContent, type SiteContent } from "@/data/site";
 import { LogOut, Save, Plus, Trash2, Upload, GripVertical } from "lucide-react";
 import {
@@ -33,6 +36,16 @@ export const Route = createFileRoute("/admin/")({
 
 type Tab = "hero" | "about" | "stats" | "contact" | "services" | "portfolio" | "clients" | "leads";
 
+type LeadsSub = "contact" | "jobs";
+
+// A tapped notification opens /admin?tab=leads&sub=jobs. Kept here while the login page is open.
+const OPEN_KEY = "faii_admin_open";
+const leadsTarget = (search: string): LeadsSub | null => {
+  const q = new URLSearchParams(search);
+  if (q.get("tab") !== "leads") return null;
+  return q.get("sub") === "jobs" ? "jobs" : "contact";
+};
+
 function AdminPage() {
   const verify = useServerFn(adminVerify);
   const logout = useServerFn(adminLogout);
@@ -45,6 +58,9 @@ function AdminPage() {
   const [tab, setTab] = useState<Tab>("hero");
   const [saving, setSaving] = useState(false);
   const [savedAt, setSavedAt] = useState<string | null>(null);
+  // n changes on every open, so the panel reloads its list.
+  const [leads, setLeads] = useState<{ sub: LeadsSub; n: number }>({ sub: "contact", n: 0 });
+  const unsubscribePush = useServerFn(removePushSubscription);
 
   const token = typeof window !== "undefined" ? localStorage.getItem("faii_admin_token") : null;
 
@@ -63,12 +79,29 @@ function AdminPage() {
   };
 
   useEffect(() => {
+    const open = (search: string) => {
+      const sub = leadsTarget(search);
+      if (!sub) return;
+      setTab("leads");
+      setLeads((l) => ({ sub, n: l.n + 1 }));
+    };
+    open(window.location.search || sessionStorage.getItem(OPEN_KEY) || "");
+    const onMessage = (e: MessageEvent) => {
+      if (e.data?.type === "open-leads") open(new URL(e.data.url).search);
+    };
+    navigator.serviceWorker?.addEventListener("message", onMessage);
+    return () => navigator.serviceWorker?.removeEventListener("message", onMessage);
+  }, []);
+
+  useEffect(() => {
     (async () => {
+      if (leadsTarget(window.location.search)) sessionStorage.setItem(OPEN_KEY, window.location.search);
       if (!token) { navigate({ to: "/admin/login" }); return; }
       const v = await verify({ data: { token } });
       if (!v.valid) { localStorage.removeItem("faii_admin_token"); navigate({ to: "/admin/login" }); return; }
       const c = await fetchContent();
       setContent(mergeFromDb(c.data as Partial<SiteContent> | null));
+      sessionStorage.removeItem(OPEN_KEY);
       setReady(true);
     })();
   }, []);
@@ -103,7 +136,19 @@ function AdminPage() {
 
 
   const onLogout = async () => {
-    if (token) await logout({ data: { token } });
+    if (token) {
+      // This phone stops getting notifications once its admin signs out.
+      try {
+        const push = await currentSubscription();
+        if (push) {
+          await unsubscribePush({ data: { token, endpoint: push.endpoint } });
+          await push.unsubscribe();
+        }
+      } catch (e) {
+        console.error(e);
+      }
+      await logout({ data: { token } });
+    }
     localStorage.removeItem("faii_admin_token");
     navigate({ to: "/admin/login" });
   };
@@ -147,6 +192,7 @@ function AdminPage() {
       </header>
 
       <main className="max-w-6xl mx-auto px-6 py-8 space-y-4">
+        {token && <PushToggle token={token} showWhenOn={tab === "leads"} />}
         {tab === "hero" && <HeroEditor content={content} setContent={setContent} />}
         {tab === "about" && <AboutEditor content={content} setContent={setContent} />}
         {tab === "stats" && <ListEditor items={content.stats} setItems={(stats) => setContent({ ...content, stats })} fields={[{ k: "value", l: "القيمة" }, { k: "label", l: "الوصف" }, { k: "hint", l: "السياق (سطر تفسيري صغير)" }]} blank={{ value: "", label: "", hint: "" }} />}
@@ -154,7 +200,7 @@ function AdminPage() {
         {tab === "services" && <ListEditor items={content.services} setItems={(services) => setContent({ ...content, services })} fields={[{ k: "title", l: "العنوان" }, { k: "desc", l: "الوصف", textarea: true }]} blank={{ title: "", desc: "" }} />}
         {tab === "portfolio" && <ListEditor items={content.portfolio} setItems={(portfolio) => setContent({ ...content, portfolio: portfolio as SiteContent["portfolio"] })} fields={[{ k: "title", l: "العنوان" }, { k: "image", l: "رابط الصورة" }, { k: "category", l: "التصنيف", options: [{ value: "film", label: "فيلم" }, { value: "documentary", label: "وثائقي" }, { value: "ads", label: "إعلان" }] }, { k: "behance", l: "رابط Behance" }]} blank={{ title: "", image: "", category: "film", behance: "" }} />}
         {tab === "clients" && <ListEditor items={content.clients} setItems={(clients) => setContent({ ...content, clients })} fields={[{ k: "name", l: "الاسم" }, { k: "image", l: "رابط اللوغو" }]} blank={{ name: "", image: "" }} />}
-        {tab === "leads" && <LeadsPanel token={token} />}
+        {tab === "leads" && <LeadsPanel key={leads.n} token={token} initialSub={leads.sub} />}
       </main>
     </div>
   );
@@ -167,10 +213,10 @@ type JobRow = {
   skills: string | null; edge: string | null; created_at: string;
 };
 
-function LeadsPanel({ token }: { token: string | null }) {
+function LeadsPanel({ token, initialSub }: { token: string | null; initialSub: LeadsSub }) {
   const listContacts = useServerFn(listContactMessages);
   const listJobs = useServerFn(listJobApplications);
-  const [sub, setSub] = useState<"contact" | "jobs">("contact");
+  const [sub, setSub] = useState<LeadsSub>(initialSub);
   const [contacts, setContacts] = useState<ContactRow[]>([]);
   const [jobs, setJobs] = useState<JobRow[]>([]);
   const [loading, setLoading] = useState(true);

@@ -1,12 +1,17 @@
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 const logo = "/faii/logo-sign.svg";
 import { useSiteContent } from "@/hooks/use-site-content";
 import Fold from "@/components/Fold";
+import { isInstalledApp } from "@/lib/push-client";
 import { servicePages } from "@/data/service-pages";
 
 export default function SiteFooter({ flush = false }: { flush?: boolean }) {
   const { contact } = useSiteContent();
+  // The installed app has no address bar, so the team needs a way into the admin.
+  const [inApp, setInApp] = useState(false);
+  useEffect(() => setInApp(isInstalledApp()), []);
   return (
     <footer
       className={`relative border-t border-border bg-surface/40 ${flush ? "" : "mt-14 md:mt-32"}`}
@@ -131,6 +136,11 @@ export default function SiteFooter({ flush = false }: { flush?: boolean }) {
               أحمد حداد
             </a>
           </p>
+          {inApp && (
+            <Link to="/admin" className="px-4 py-3 hover:text-primary transition-colors">
+              الإدارة
+            </Link>
+          )}
         </div>
       </div>
     </footer>

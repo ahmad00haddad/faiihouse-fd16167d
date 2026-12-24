@@ -13,6 +13,13 @@ export const submitContactMessage = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { error } = await supabaseAdmin.from("contact_messages").insert(data);
     if (error) throw new Error(error.message);
+    const { notifyAdmins } = await import("./push.server");
+    // Name only: the text shows on the lock screen.
+    await notifyAdmins({
+      title: "رسالة جديدة",
+      body: `من ${data.name}`,
+      url: "/admin?tab=leads&sub=contact",
+    });
     return { ok: true };
   });
 
@@ -33,6 +40,13 @@ export const submitJobApplication = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { error } = await supabaseAdmin.from("job_applications").insert(data);
     if (error) throw new Error(error.message);
+    const { notifyAdmins } = await import("./push.server");
+    // Name only: the text shows on the lock screen.
+    await notifyAdmins({
+      title: "طلب توظيف جديد",
+      body: `من ${data.name}`,
+      url: "/admin?tab=leads&sub=jobs",
+    });
     return { ok: true };
   });
 
