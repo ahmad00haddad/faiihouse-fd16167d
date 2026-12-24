@@ -92,7 +92,7 @@ function AboutPage() {
           <Reveal>
             <div className="text-xs tracking-[0.4em] text-primary mb-5">— SCENE 01 · OVERTURE</div>
           </Reveal>
-          <h1 className="font-display leading-[1.15] text-balance text-3xl md:text-5xl max-w-3xl">
+          <h1 className="font-display leading-[1.15] text-balance text-4xl md:text-6xl max-w-3xl">
             <SplitText text="مجموعة أصدقاء" as="span" className="inline" />{" "}
             <SplitText text="ورؤية واحدة." as="span" className="inline text-primary" delay={200} />
           </h1>
@@ -138,7 +138,7 @@ function AboutPage() {
                   </div>
                   <div className="relative z-10">
                     <div className="text-xs tracking-[0.35em] text-primary mb-3">— {p.label}</div>
-                    <h2 className="font-display text-2xl md:text-3xl text-foreground mb-4">{p.title}</h2>
+                    <h2 className="font-display text-3xl md:text-5xl text-foreground mb-4">{p.title}</h2>
                     <p className="text-muted-foreground leading-relaxed text-base whitespace-pre-line">{p.body}</p>
                   </div>
                 </div>
@@ -153,7 +153,7 @@ function AboutPage() {
         <div className="max-w-5xl mx-auto">
           <Reveal>
             <div className="text-xs tracking-[0.35em] text-primary mb-3">— FOUNDER</div>
-            <h2 className="font-display text-2xl md:text-3xl text-foreground mb-4">أحمد حداد</h2>
+            <h2 className="font-display text-3xl md:text-5xl text-foreground mb-4">أحمد حداد</h2>
             <p className="text-muted-foreground leading-relaxed max-w-2xl">
               مؤسس فَيّ هاوس، مدير تصوير (DOP) ومخرج ومصور سينمائي من إربد.{" "}
               <a
@@ -188,7 +188,7 @@ function AboutPage() {
           <Reveal delay={420}>
             <Link
               to="/contact"
-              className="mt-9 inline-flex items-center gap-3 rounded-full bg-gradient-primary px-8 py-4 text-primary-foreground font-medium hover:shadow-glow transition-all group"
+              className="plaque plaque-orange mt-9 group"
             >
               <span>لنبدأ محادثة</span>
               <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />

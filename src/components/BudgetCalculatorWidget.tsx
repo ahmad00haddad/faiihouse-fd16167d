@@ -34,7 +34,7 @@ export default function BudgetCalculatorWidget() {
         <button
           type="button"
           onClick={openBuilder}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-primary px-7 py-3.5 text-primary-foreground font-medium hover:shadow-glow transition-all"
+          className="plaque plaque-orange shrink-0"
         >
           افتح الحاسبة التفصيلية <ArrowLeft size={18} />
         </button>

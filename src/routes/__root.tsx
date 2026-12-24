@@ -40,10 +40,10 @@ function NotFoundComponent() {
           يبدو أن اللقطة التي تبحث عنها خرجت من الكادر. لنعد إلى البداية ونلتقط مشهداً جديداً.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link to="/" className="inline-flex items-center gap-2 rounded-full bg-gradient-primary px-6 py-3 text-sm text-primary-foreground hover:shadow-glow transition-all">
+          <Link to="/" className="plaque plaque-orange">
             العودة للرئيسية
           </Link>
-          <Link to="/portfolio" className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm text-foreground hover:border-primary hover:text-primary transition-all">
+          <Link to="/portfolio" className="plaque plaque-line">
             تصفّح أعمالنا
           </Link>
         </div>
@@ -64,7 +64,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
         <h1 className="text-xl text-foreground">حدث خطأ ما</h1>
         <p className="mt-2 text-sm text-muted-foreground">حاول إعادة التحميل أو ارجع للرئيسية.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button onClick={() => { router.invalidate(); reset(); }} className="rounded-full bg-gradient-primary px-5 py-2.5 text-sm text-primary-foreground">
+          <button onClick={() => { router.invalidate(); reset(); }} className="plaque plaque-orange">
             إعادة المحاولة
           </button>
           <a href="/" className="rounded-full border border-border px-5 py-2.5 text-sm text-foreground">الرئيسية</a>
@@ -98,6 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ],
       links: [
         { rel: "stylesheet", href: appCss },
+        { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/AFJeddah-ar.woff2", crossOrigin: "anonymous" as const },
         { rel: "icon", href: "/favicon.ico" },
       ],
       scripts: [
@@ -147,6 +148,7 @@ function RootComponent() {
       <SmoothScroll />
       <MagneticCursor />
       <PageTransition />
+      <div aria-hidden="true" className="film-grain" />
       <Outlet />
       <Toaster position="bottom-left" richColors dir="rtl" theme="dark" />
     </QueryClientProvider>

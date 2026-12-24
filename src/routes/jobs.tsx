@@ -99,7 +99,7 @@ function JobsPage() {
           <Reveal>
             <div className="flex items-center justify-between mb-12">
               <div>
-                <h2 className="font-display text-2xl md:text-3xl text-foreground">مجالات الشغف المشترك</h2>
+                <h2 className="font-display text-3xl md:text-5xl text-foreground">مجالات الشغف المشترك</h2>
                 <p className="text-sm text-muted-foreground mt-3">نبحث عن مواهب تشاركنا نفس الرؤية والإتقان.</p>
               </div>
               <span className="text-xs tracking-[0.2em] text-muted-foreground uppercase hidden md:block">Expertise</span>

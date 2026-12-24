@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-const logo = "/faii/logo-white.svg";
+const logo = "/faii/logo-sign.svg";
 
 const nav = [
   { to: "/", label: "الرئيسية" },
@@ -33,12 +33,9 @@ export default function SiteHeader() {
           : "bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+      <div className="max-w-[1600px] mx-auto px-6 lg:px-16 h-20 lg:h-24 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3 group">
-          <img src={logo} alt="Faii House" className="h-10 w-auto" />
-          <span className="hidden sm:inline text-xs tracking-[0.3em] text-muted-foreground group-hover:text-primary transition-colors">
-            FAII&nbsp;HOUSE · PRODUCTION
-          </span>
+          <img src={logo} alt="Faii House" className="h-12 lg:h-14 w-auto" />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1">
@@ -48,8 +45,8 @@ export default function SiteHeader() {
               <Link
                 key={n.to}
                 to={n.to}
-                className={`relative px-4 py-2 text-sm transition-colors ${
-                  active ? "text-primary" : "text-foreground/80 hover:text-primary"
+                className={`relative px-4 py-2 font-display text-2xl transition-colors ${
+                  active ? "text-primary" : "text-foreground hover:text-primary"
                 }`}
               >
                 {n.label}
@@ -59,20 +56,16 @@ export default function SiteHeader() {
               </Link>
             );
           })}
-          <a
-            href="/quote-builder/index.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ms-2 px-4 py-2 rounded-full border border-primary/40 text-primary text-sm hover:bg-primary/10 transition-all"
-          >
-            احسب تسعيرتك
-          </a>
-          <Link
-            to="/contact"
-            className="ms-2 px-5 py-2.5 rounded-full bg-gradient-primary text-primary-foreground text-sm font-medium hover:shadow-glow transition-all"
-          >
-            ابدأ مشروعك
-          </Link>
+          {(scrolled || location.pathname !== "/") && (
+            <a
+              href="/quote-builder/index.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ms-3 plaque plaque-small plaque-brick"
+            >
+              احسب تسعيرتك
+            </a>
+          )}
         </nav>
 
         <button
@@ -91,11 +84,14 @@ export default function SiteHeader() {
               <Link
                 key={n.to}
                 to={n.to}
-                className="py-3 px-2 text-foreground/90 hover:text-primary border-b border-border/50 last:border-0"
+                className="py-2 pb-3 px-2 font-display text-3xl text-foreground hover:text-primary border-b border-border/50 last:border-0"
               >
                 {n.label}
               </Link>
             ))}
+            <a href="/quote-builder/index.html" target="_blank" rel="noopener noreferrer" className="plaque plaque-brick mt-4">
+              احسب تسعيرتك
+            </a>
           </nav>
         </div>
       )}

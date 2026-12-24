@@ -1,17 +1,17 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
-const logo = "/faii/logo-white.svg";
+const logo = "/faii/logo-sign.svg";
 import { useSiteContent } from "@/hooks/use-site-content";
 import { servicePages } from "@/data/service-pages";
 
-export default function SiteFooter() {
+export default function SiteFooter({ flush = false }: { flush?: boolean }) {
   const { contact } = useSiteContent();
   return (
-    <footer className="relative mt-32 border-t border-border bg-surface/40">
+    <footer className={`relative border-t border-border bg-surface/40 ${flush ? "" : "mt-32"}`}>
       <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-l from-transparent via-primary/50 to-transparent" />
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-16 grid gap-10 md:grid-cols-5">
         <div className="md:col-span-2">
-          <img src={logo} alt="Faii House" className="h-12 w-auto mb-4" />
+          <img src={logo} alt="Faii House" className="h-16 w-auto mb-5" />
           <p className="text-muted-foreground max-w-md leading-relaxed">
             فَيّ هاوس — شركة إنتاج سينمائي من إربد. فريق وأصدقاء من الشباب،
             نُترجم الأفكار إلى صور تتنفّس من الأردن إلى العالم.
@@ -36,7 +36,7 @@ export default function SiteFooter() {
         </div>
 
         <div>
-          <h4 className="text-sm tracking-[0.25em] text-primary mb-4">روابط</h4>
+          <h4 className="font-display text-2xl text-primary mb-3">روابط</h4>
           <ul className="space-y-2 text-muted-foreground">
             <li><Link to="/about" className="hover:text-primary transition-colors">عن فَيّ</Link></li>
             <li><Link to="/services" className="hover:text-primary transition-colors">خدماتنا</Link></li>
@@ -46,7 +46,7 @@ export default function SiteFooter() {
         </div>
 
         <div>
-          <h4 className="text-sm tracking-[0.25em] text-primary mb-4">خدمات</h4>
+          <h4 className="font-display text-2xl text-primary mb-3">خدمات</h4>
           <ul className="space-y-2 text-muted-foreground">
             {servicePages.map((p) => (
               <li key={p.slug}>
@@ -59,7 +59,7 @@ export default function SiteFooter() {
         </div>
 
         <div>
-          <h4 className="text-sm tracking-[0.25em] text-primary mb-4">تواصل</h4>
+          <h4 className="font-display text-2xl text-primary mb-3">تواصل</h4>
           <ul className="space-y-3 text-muted-foreground text-sm">
             <li className="flex items-center gap-2"><MapPin size={14} className="text-primary" /> {contact.address}</li>
             <li className="flex flex-col gap-1 items-start">

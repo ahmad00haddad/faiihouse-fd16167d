@@ -74,10 +74,10 @@ function ServiceDetailPage() {
           </h1>
           <p className="mt-8 text-lg text-muted-foreground leading-relaxed max-w-2xl">{page.intro}</p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Link to="/contact" className="inline-flex items-center gap-2 rounded-full bg-gradient-primary px-7 py-3.5 text-primary-foreground font-medium hover:shadow-glow transition-all">
+            <Link to="/contact" className="plaque plaque-orange">
               احكي معنا <ArrowLeft size={18} />
             </Link>
-            <a href="/quote-builder/index.html" className="rounded-full border border-primary/40 px-7 py-3.5 text-primary hover:bg-primary/10 transition-all">
+            <a href="/quote-builder/index.html" className="plaque plaque-line">
               احسب التكلفة
             </a>
           </div>
@@ -100,7 +100,7 @@ function ServiceDetailPage() {
       {works.length > 0 && (
         <section className="pb-20 px-6 lg:px-10">
           <div className="max-w-5xl mx-auto">
-            <h2 className="font-display text-3xl md:text-4xl text-foreground mb-8">من أعمالنا</h2>
+            <h2 className="font-display text-4xl md:text-5xl text-foreground mb-8">من أعمالنا</h2>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {works.map((p) => (
                 <a
@@ -122,7 +122,7 @@ function ServiceDetailPage() {
 
       <section className="py-20 px-6 lg:px-10 border-t border-border">
         <div className="max-w-3xl mx-auto">
-          <h2 className="font-display text-3xl md:text-4xl text-foreground mb-10">أسئلة بتنسأل كثير</h2>
+          <h2 className="font-display text-4xl md:text-5xl text-foreground mb-10">أسئلة بتنسأل كثير</h2>
           <div className="space-y-8">
             {page.faq.map((f) => (
               <div key={f.q}>

@@ -201,7 +201,7 @@ function ContactPage() {
                   <button
                     type="submit"
                     disabled={sending}
-                    className="relative mt-8 inline-flex items-center gap-3 rounded-full bg-gradient-primary px-8 py-4 text-primary-foreground font-medium hover:shadow-glow transition-all disabled:opacity-70 overflow-hidden group"
+                    className="plaque plaque-orange relative mt-8 disabled:opacity-70 overflow-hidden group"
                   >
                     <span className="absolute inset-0 bg-primary-foreground/10 -translate-x-full group-hover:translate-x-0 transition-transform duration-500" />
                     <span className="relative">{sending ? "جارٍ الإرسال..." : "إرسال الرسالة"}</span>

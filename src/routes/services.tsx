@@ -73,7 +73,7 @@ function ServicesPage() {
       <section className="pb-24 px-6 lg:px-10">
         <div className="max-w-7xl mx-auto">
           <Reveal>
-            <h2 className="font-display text-3xl md:text-5xl text-foreground mb-10">على مين بتدوّر؟</h2>
+            <h2 className="font-display text-4xl md:text-6xl text-foreground mb-10">على مين بتدوّر؟</h2>
           </Reveal>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {servicePages.map((p) => (
@@ -104,10 +104,10 @@ function ServicesPage() {
       <section className="py-24 px-6 lg:px-10 border-t border-border">
         <div className="max-w-4xl mx-auto text-center">
           <Reveal>
-            <h2 className="font-display text-3xl md:text-5xl text-foreground text-balance">
+            <h2 className="font-display text-4xl md:text-6xl text-foreground text-balance">
               جاهز لنبدأ المشروع التالي؟
             </h2>
-            <Link to="/contact" className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-primary px-7 py-3.5 text-primary-foreground font-medium hover:shadow-glow transition-all">
+            <Link to="/contact" className="plaque plaque-orange mt-8">
               تواصل معنا <ArrowLeft size={18} />
             </Link>
           </Reveal>

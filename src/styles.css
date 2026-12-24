@@ -6,7 +6,9 @@
 
 @font-face {
   font-family: "Jeddah";
-  src: url("/fonts/AFJeddah.ttf") format("truetype");
+  src: url("/fonts/AFJeddah-ar.woff2") format("woff2");
+  /* Arabic only, Latin falls through to LostSignal */
+  unicode-range: U+0600-06FF;
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -21,8 +23,12 @@
 }
 
 @theme inline {
-  --font-display: "LostSignal", "Jeddah", serif;
-  --font-sans: "Jeddah", system-ui, sans-serif;
+  --font-display: "Jeddah", "LostSignal", serif;
+  --font-sans: system-ui, sans-serif;
+
+  --color-cream: var(--cream);
+  --color-brick: var(--brick);
+  --color-petrol: var(--petrol);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -41,12 +47,19 @@
   --radius-sm: 0.375rem;
   --radius-md: 0.625rem;
   --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.4rem;
+  --radius-3xl: 0.5rem;
 }
 
 :root {
   --background: oklch(0.16 0.012 60);
-  --foreground: oklch(0.96 0.008 80);
+  /* sign painter's tins */
+  --cream: #f3e4c4;
+  --brick: #a8371f;
+  --petrol: #1e4a48;
+
+  --foreground: var(--cream);
   --surface: oklch(0.20 0.015 60);
   --surface-elevated: oklch(0.24 0.018 60);
   --muted: oklch(0.30 0.015 60);
@@ -552,4 +565,208 @@ html.lenis, html.lenis body { height: auto; }
   .grain-card::after,
   .film-grain-global { animation: none !important; }
   .reveal, .reveal-word .rw-word { transition: none !important; opacity: 1 !important; transform: none !important; }
+}
+
+/* ============ Shop-sign identity (آرمات) ============ */
+
+body { overflow-x: clip; }
+
+@property --shade {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+/* Painted letter: a thin gap, then a brick shade falling down-left ("الفيء"). */
+.sign,
+h1.font-display,
+h2.font-display {
+  --s: calc(var(--shade) * 0.0085em);
+  --cut: var(--background);
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--cream);
+  text-shadow:
+    calc(var(--s) * -1) var(--s) 0 var(--cut),
+    calc(var(--s) * -2) calc(var(--s) * 2) 0 var(--cut),
+    calc(var(--s) * -3) calc(var(--s) * 3) 0 var(--cut),
+    calc(var(--s) * -4) calc(var(--s) * 4) 0 var(--brick),
+    calc(var(--s) * -5) calc(var(--s) * 5) 0 var(--brick),
+    calc(var(--s) * -6) calc(var(--s) * 6) 0 var(--brick),
+    calc(var(--s) * -7) calc(var(--s) * 7) 0 var(--brick),
+    calc(var(--s) * -8) calc(var(--s) * 8) 0 var(--brick),
+    calc(var(--s) * -9) calc(var(--s) * 9) 0 var(--brick),
+    calc(var(--s) * -10) calc(var(--s) * 10) 0 var(--brick),
+    calc(var(--s) * -11) calc(var(--s) * 11) 0 var(--brick),
+    calc(var(--s) * -12) calc(var(--s) * 12) 0 var(--brick),
+    calc(var(--s) * -13) calc(var(--s) * 13) 0 var(--brick);
+}
+h1.font-display, h2.font-display { line-height: 1.25; }
+/* Worn paint: a few flecks, never enough to hurt reading. */
+.sign-paint {
+  display: inline-block;
+  padding: 0.12em 0.04em 0.3em 0.16em;
+  margin: -0.12em -0.04em -0.3em -0.16em;
+  -webkit-mask: url("/faii/paint-mask.webp") 0 0 / 600px;
+          mask: url("/faii/paint-mask.webp") 0 0 / 600px;
+}
+.sign-in { animation: shadeFall 0.9s 0.25s var(--ease-cinematic) backwards; }
+@keyframes shadeFall { from { --shade: 0; } }
+
+.sign-hero { font-size: clamp(3rem, min(16.4vw, 13svh), 7rem); line-height: 1.1; }
+.sign-section { font-size: clamp(3.2rem, 7.8vw, 7rem); line-height: 1.1; }
+@media (min-width: 1024px) {
+  .sign-hero { font-size: clamp(5rem, min(9.9vw, 17.5svh), 11.5rem); }
+}
+.sign-small {
+  font-size: clamp(1.35rem, 2.35vw, 2.3rem);
+  line-height: 1.2;
+  text-shadow:
+    -1px 1px 0 var(--background), -2px 2px 0 var(--background),
+    -3px 3px 0 var(--brick), -4px 4px 0 var(--brick);
+}
+
+/* Enamel plaque buttons and tags */
+.plaque {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.7rem 0.85rem;
+  border-radius: 9px;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  transition: filter 0.3s var(--ease-cinematic), box-shadow 0.3s var(--ease-cinematic);
+}
+.plaque::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1.5px solid currentColor;
+  border-radius: 5px;
+  opacity: 0.75;
+  pointer-events: none;
+}
+.plaque:hover { filter: brightness(1.08); box-shadow: -5px 5px 0 oklch(0 0 0 / 0.55); }
+.plaque:focus-visible, .work-tile:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+.plaque-small { font-size: 1.3rem; padding: 0.3rem 1.2rem 0.6rem; }
+.plaque-small::after { inset: 4px; border-width: 1px; }
+.plaque-orange { background: var(--primary); color: var(--primary-foreground); }
+.plaque-brick { background: var(--brick); color: var(--cream); }
+.plaque-petrol { background: var(--petrol); color: var(--cream); }
+.plaque-line { color: var(--primary); }
+.plaque-tag {
+  display: inline-block;
+  padding: 0 0.7rem 0.32rem;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+/* Section head: sign, double rule, star, link */
+.sign-rule {
+  flex: 1;
+  min-width: 2rem;
+  height: 9px;
+  border-top: 3px solid var(--primary);
+  border-bottom: 1.5px solid var(--brick);
+}
+.link-sign { font-family: var(--font-display); font-size: 1.7rem; line-height: 1.2; padding-bottom: 0.5rem; }
+.link-sign:hover { color: var(--primary); }
+
+/* 35mm grain: fine, only just there. Finer still on dense screens. */
+.film-grain {
+  position: fixed;
+  inset: -240px;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.045;
+  background: url("/faii/grain.png") 0 0 / 240px;
+}
+@media (min-resolution: 1.5dppx) { .film-grain, .stock { background-size: 160px; } }
+@media (hover: hover) {
+  .film-grain { animation: grainFrames 0.8s steps(1) infinite; }
+}
+@keyframes grainFrames {
+  0% { transform: translate(0, 0); }
+  17% { transform: translate(-90px, 60px); }
+  34% { transform: translate(70px, -110px); }
+  51% { transform: translate(-40px, -70px); }
+  68% { transform: translate(110px, 90px); }
+  85% { transform: translate(-120px, 20px); }
+}
+/* A touch more grain where the light is */
+.stock { position: absolute; inset: 0; pointer-events: none; background: url("/faii/grain.png") 0 0 / 240px; opacity: 0.05; }
+
+/* Hero */
+.hero-still {
+  position: absolute;
+  inset: 17% 0 0;
+  width: 100%;
+  height: 83%;
+  object-fit: cover;
+  object-position: 50% 0;
+  -webkit-mask: linear-gradient(180deg, transparent 0, #000 16%);
+          mask: linear-gradient(180deg, transparent 0, #000 16%);
+  filter: sepia(0.28) saturate(1.05) contrast(0.94) brightness(1.02);
+}
+.hero-tone {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(90% 60% at 0 100%, #a8371f55, transparent 70%),
+    linear-gradient(180deg, #110c0866 0, transparent 30%, transparent 74%, #110c08c4 100%);
+}
+
+/* Works wall */
+.work-wall { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 46vw; gap: 10px; }
+.work-cell { grid-column: var(--pc); grid-row: var(--pr); min-width: 0; }
+@media (min-width: 1024px) {
+  .work-wall { grid-template-columns: repeat(12, 1fr); grid-auto-rows: clamp(74px, 7.2vw, 118px); gap: 12px; }
+  .work-cell { grid-column: var(--c); grid-row: var(--r); }
+}
+.work-tile { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 3px; background: var(--surface); }
+.work-banner { height: clamp(230px, 30vw, 520px); }
+.work-still {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.24) saturate(0.92) contrast(0.96);
+  transition: opacity 0.5s, transform 1.2s var(--ease-cinematic) !important;
+}
+.work-tile:hover .work-still { transform: scale(1.04); }
+.work-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 52%, #110c08d6); }
+.work-caption { position: absolute; z-index: 1; bottom: 12px; inset-inline: 16px 12px; }
+.work-caption h3 { overflow-wrap: anywhere; padding-bottom: 0.1em; text-align: right; unicode-bidi: plaintext; }
+.work-banner .work-caption { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: end; gap: 1rem; bottom: 18px; inset-inline: 26px 12px; }
+.work-banner .plaque-tag { margin-bottom: 0.9rem; }
+.work-banner .sign-small { font-size: clamp(2.8rem, 6vw, 6rem); line-height: 1.15; }
+
+/* Eclipse, the "فيء" itself */
+.eclipse {
+  --r: min(23vw, 40svh);
+  background:
+    radial-gradient(circle at 28% 103%,
+      #110c08 0 calc(var(--r) - 1px),
+      #f6e3b4 var(--r),
+      #f2be62 calc(var(--r) * 1.1),
+      #e88a2a calc(var(--r) * 1.3),
+      #c45321 calc(var(--r) * 1.62),
+      #8a2d1d calc(var(--r) * 2),
+      #4a1c17 calc(var(--r) * 2.45),
+      #23130e calc(var(--r) * 3),
+      #110c08 calc(var(--r) * 3.7));
+}
+@media (max-width: 1023px) { .eclipse { --r: 40vw; } }
+.eclipse .stock { opacity: 0.08; }
+.eclipse .sign { --cut: #23130e; }
+
+@media (prefers-reduced-motion: reduce) {
+  .film-grain, .sign-in { animation: none; }
+  .work-still { transition: none !important; }
 }
