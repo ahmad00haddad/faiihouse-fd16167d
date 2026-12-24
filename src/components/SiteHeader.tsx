@@ -33,7 +33,7 @@ export default function SiteHeader() {
           : "bg-transparent"
       }`}
     >
-      <div className="max-w-[1600px] mx-auto px-6 lg:px-16 h-20 lg:h-24 flex items-center justify-between">
+      <div className="max-w-[2400px] mx-auto px-6 lg:px-16 h-20 lg:h-24 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3 group">
           <img src={logo} alt="Faii House" className="h-12 lg:h-14 w-auto" />
         </Link>

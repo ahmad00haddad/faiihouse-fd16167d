@@ -57,32 +57,30 @@ function HomePage() {
       <section className="relative min-h-svh overflow-hidden bg-[#0c131b] flex flex-col">
         <picture>
           <source media="(max-width: 700px)" srcSet="/faii/hero-khanzaid-m.webp" />
-          <img src={heroStill} alt="لقطة من إعلان خان زيد: أصدقاء حول النار فوق أضواء المدينة" fetchPriority="high" decoding="async" className="hero-still" />
+          <img src={heroStill} alt="أصدقاء حول النار فوق أضواء المدينة" fetchPriority="high" decoding="async" className="hero-still" />
         </picture>
         <div className="hero-tone" />
         <div className="stock" />
 
-        <div className="relative flex-1 flex flex-col justify-between w-full max-w-[1600px] mx-auto px-6 lg:px-16 pt-28 lg:pt-32 pb-8 lg:pb-11">
-          <Sign
-            as="h1"
-            className="sign-hero"
-            parts={[
-              { text: hero.title1 },
-              { text: hero.titleHighlight, accent: true },
-              { text: hero.tagline, br: true },
-            ]}
-          />
-          <div className="flex items-end justify-between gap-6">
-            <div className="grid sm:flex gap-3 sm:gap-4 w-full sm:w-auto">
-              <Link to="/portfolio" className="plaque plaque-orange">شاهد أعمالنا</Link>
-              <a href="/quote-builder/index.html" target="_blank" rel="noopener noreferrer" className="plaque plaque-brick">
-                احسب تكلفتك
-              </a>
-            </div>
-            <div className="hidden md:block text-end font-display" aria-hidden="true">
-              <div className="text-3xl leading-snug">خان زيد</div>
-              <div className="text-xl text-primary">إعلان</div>
-            </div>
+        <div className="relative flex-1 flex flex-col justify-between w-full max-w-[2400px] mx-auto px-6 lg:px-16 pt-28 lg:pt-32 pb-8 lg:pb-11">
+          <div>
+            <Sign
+              as="h1"
+              className="sign-hero"
+              parts={[
+                { text: hero.title1 },
+                { text: hero.titleHighlight, accent: true },
+                { text: hero.tagline, br: true },
+              ]}
+            />
+            <p className="font-display text-2xl lg:text-4xl mt-3 lg:mt-4">شركة إنتاج سينمائي من إربد</p>
+          </div>
+          <div className="grid sm:flex gap-3 sm:gap-4">
+            <Link to="/portfolio" className="plaque plaque-orange">شاهد أعمالنا</Link>
+            {/* Below lg the header menu is collapsed, so pricing needs its own button here */}
+            <a href="/quote-builder/index.html" target="_blank" rel="noopener noreferrer" className="plaque plaque-brick lg:hidden!">
+              احسب تكلفتك
+            </a>
           </div>
         </div>
       </section>
