@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
+import Fold from "@/components/Fold";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Reveal from "@/components/Reveal";
@@ -64,7 +65,7 @@ function ServiceDetailPage() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
 
-      <section className="pt-40 pb-16 px-6 lg:px-10">
+      <section className="pt-28 md:pt-40 pb-10 md:pb-16 px-6 lg:px-10">
         <div className="max-w-5xl mx-auto">
           <nav aria-label="مسار الصفحة" className="text-sm text-muted-foreground mb-6">
             <Link to="/services" className="hover:text-primary transition-colors">خدماتنا</Link> / {page.nav}
@@ -72,8 +73,8 @@ function ServiceDetailPage() {
           <h1 className="font-display text-4xl md:text-7xl text-foreground leading-tight text-balance">
             {page.h1} <span className="text-primary">{page.h1Highlight}</span>
           </h1>
-          <p className="mt-8 text-lg text-muted-foreground leading-relaxed max-w-2xl">{page.intro}</p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <p className="mt-5 md:mt-8 text-lg text-muted-foreground leading-relaxed max-w-2xl">{page.intro}</p>
+          <div className="mt-6 md:mt-10 flex flex-wrap items-center gap-4">
             <Link to="/contact" className="plaque plaque-orange">
               احكي معنا <ArrowLeft size={18} />
             </Link>
@@ -84,13 +85,14 @@ function ServiceDetailPage() {
         </div>
       </section>
 
-      <section className="pb-20 px-6 lg:px-10">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-6">
+      <section className="pb-10 md:pb-20 px-6 lg:px-10">
+        <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-2 md:gap-6">
           {page.includes.map((s) => (
             <Reveal key={s.title}>
-              <div className="h-full rounded-2xl border border-border bg-surface p-7">
-                <h2 className="text-xl text-foreground">{s.title}</h2>
-                <p className="mt-3 text-muted-foreground leading-relaxed">{s.desc}</p>
+              <div className="h-full rounded-2xl border border-border bg-surface px-4 py-1 md:p-7">
+                <Fold as="h2" title={s.title} titleClassName="text-lg md:text-xl text-foreground">
+                  <p className="md:mt-3 text-muted-foreground leading-relaxed">{s.desc}</p>
+                </Fold>
               </div>
             </Reveal>
           ))}
@@ -98,10 +100,10 @@ function ServiceDetailPage() {
       </section>
 
       {works.length > 0 && (
-        <section className="pb-20 px-6 lg:px-10">
+        <section className="pb-10 md:pb-20 px-6 lg:px-10">
           <div className="max-w-5xl mx-auto">
-            <h2 className="font-display text-4xl md:text-5xl text-foreground mb-8">من أعمالنا</h2>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <h2 className="font-display text-4xl md:text-5xl text-foreground mb-5 md:mb-8">من أعمالنا</h2>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4">
               {works.map((p) => (
                 <a
                   key={p.behance}
@@ -120,18 +122,17 @@ function ServiceDetailPage() {
         </section>
       )}
 
-      <section className="py-20 px-6 lg:px-10 border-t border-border">
+      <section className="py-10 md:py-20 px-6 lg:px-10 border-t border-border">
         <div className="max-w-3xl mx-auto">
-          <h2 className="font-display text-4xl md:text-5xl text-foreground mb-10">أسئلة بتنسأل كثير</h2>
-          <div className="space-y-8">
+          <h2 className="font-display text-4xl md:text-5xl text-foreground mb-4 md:mb-10">أسئلة بتنسأل كثير</h2>
+          <div className="md:space-y-8">
             {page.faq.map((f) => (
-              <div key={f.q}>
-                <h3 className="text-lg text-foreground">{f.q}</h3>
-                <p className="mt-2 text-muted-foreground leading-relaxed">{f.a}</p>
-              </div>
+              <Fold key={f.q} title={f.q} className="max-md:border-b border-border" titleClassName="text-lg text-foreground">
+                <p className="md:mt-2 text-muted-foreground leading-relaxed">{f.a}</p>
+              </Fold>
             ))}
           </div>
-          <p lang="en" dir="ltr" className="mt-14 text-sm text-muted-foreground leading-relaxed text-left">{page.english}</p>
+          <p lang="en" dir="ltr" className="mt-8 md:mt-14 text-sm text-muted-foreground leading-relaxed text-left">{page.english}</p>
         </div>
       </section>
 

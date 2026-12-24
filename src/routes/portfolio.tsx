@@ -65,7 +65,7 @@ function PortfolioPage() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
 
-      <section className="pt-40 pb-12 px-6 lg:px-10">
+      <section className="pt-28 md:pt-40 pb-6 md:pb-12 px-6 lg:px-10">
         <div className="max-w-7xl mx-auto">
           <Reveal>
             <div className="text-xs tracking-[0.35em] text-primary mb-4">— PORTFOLIO</div>
@@ -78,7 +78,7 @@ function PortfolioPage() {
           </Reveal>
 
           <Reveal delay={120}>
-            <div className="mt-12 flex flex-wrap gap-2">
+            <div className="mt-6 md:mt-12 flex flex-wrap gap-2">
               {filters.map((f) => (
                 <button
                   key={f.id}
@@ -98,9 +98,9 @@ function PortfolioPage() {
         </div>
       </section>
 
-      <section className="pb-24 px-3 sm:px-6 lg:px-10">
+      <section className="pb-6 md:pb-24 px-3 sm:px-6 lg:px-10">
         <div className="max-w-[1600px] mx-auto">
-          <WorkWall key={active} works={items} />
+          <WorkWall key={active} works={items} phoneLimit={8} />
         </div>
       </section>
 

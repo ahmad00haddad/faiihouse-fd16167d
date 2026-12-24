@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
+import Fold from "@/components/Fold";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Reveal from "@/components/Reveal";
@@ -60,15 +61,15 @@ function JobsPage() {
       <SiteHeader />
 
       {/* Premium Hero */}
-      <section className="pt-48 pb-32 px-6 lg:px-10 relative">
+      <section className="pt-28 md:pt-48 pb-10 md:pb-32 px-6 lg:px-10 relative">
         {/* Subtle background glow */}
         <div className="absolute top-0 right-0 w-[50vw] h-[50vw] bg-primary/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4 pointer-events-none" />
         
         <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-end">
+          <div className="grid lg:grid-cols-12 gap-4 lg:gap-8 items-end">
             <div className="lg:col-span-8">
               <Reveal>
-                <div className="flex items-center gap-4 mb-8">
+                <div className="flex items-center gap-4 mb-4 md:mb-8">
                   <div className="w-12 h-px bg-primary/50" />
                   <span className="text-primary text-xs tracking-[0.4em] font-display uppercase">Join the Team</span>
                 </div>
@@ -94,10 +95,10 @@ function JobsPage() {
       </section>
 
       {/* Cinematic Roles Grid */}
-      <section className="py-24 px-6 lg:px-10 bg-surface/30">
+      <section className="py-10 md:py-24 px-6 lg:px-10 bg-surface/30">
         <div className="max-w-7xl mx-auto">
           <Reveal>
-            <div className="flex items-center justify-between mb-12">
+            <div className="flex items-center justify-between mb-5 md:mb-12">
               <div>
                 <h2 className="font-display text-3xl md:text-5xl text-foreground">مجالات الشغف المشترك</h2>
                 <p className="text-sm text-muted-foreground mt-3">نبحث عن مواهب تشاركنا نفس الرؤية والإتقان.</p>
@@ -106,23 +107,22 @@ function JobsPage() {
             </div>
           </Reveal>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-2 md:gap-6">
             {roles.map((r, i) => (
               <Reveal key={r.id} delay={i * 100} className="h-full">
-                <div className="grain-card group relative rounded-[2rem] overflow-hidden bg-surface/40 flex flex-col justify-center items-center text-center p-8 border border-border/50 hover:border-primary/30 transition-colors h-full min-h-[340px]">
+                <div className="grain-card group relative rounded-3xl overflow-hidden bg-surface/40 flex flex-col justify-center md:items-center md:text-center px-4 py-1 md:p-8 border border-border/50 hover:border-primary/30 transition-colors h-full md:min-h-[340px]">
                   
                   {/* Content */}
-                  <div className="relative z-10 flex flex-col items-center">
-                    <div className="w-16 h-16 rounded-full bg-background border border-white/5 text-primary flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-all duration-500 shadow-elevated">
+                  <div className="relative z-10 flex md:flex-col items-start md:items-center gap-4 md:gap-0">
+                    <div className="shrink-0 max-md:mt-2 w-10 h-10 md:w-16 md:h-16 rounded-full bg-background border border-white/5 text-primary flex items-center justify-center md:mb-8 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-all duration-500 shadow-elevated">
                       <r.icon size={24} />
                     </div>
-                    <div className="mb-4">
-                      <span className="font-display text-xs text-primary/60 tracking-widest mb-3 block">{r.id}</span>
-                      <h3 className="font-display text-2xl text-foreground group-hover:text-primary transition-colors">{r.title}</h3>
+                    <div className="flex-1 md:text-center">
+                      <span className="hidden md:block font-display text-xs text-primary/60 tracking-widest mb-3">{r.id}</span>
+                      <Fold title={r.title} titleClassName="font-display text-2xl text-foreground md:mb-4 md:*:text-center">
+                        <p className="text-sm text-muted-foreground leading-relaxed">{r.desc}</p>
+                      </Fold>
                     </div>
-                    <p className="text-sm text-muted-foreground leading-relaxed group-hover:text-foreground/90 transition-colors">
-                      {r.desc}
-                    </p>
                   </div>
 
                   {/* Film strip accents */}
@@ -136,19 +136,19 @@ function JobsPage() {
       </section>
 
       {/* Minimalist Split Form */}
-      <section className="py-32 px-6 lg:px-10 relative">
+      <section className="py-10 md:py-32 px-6 lg:px-10 relative">
         <div className="absolute bottom-0 left-0 w-[40vw] h-[40vw] bg-primary/5 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/4 pointer-events-none" />
         
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-16 lg:gap-24">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-6 lg:gap-24">
           <div className="lg:col-span-5">
             <Reveal>
               <div className="sticky top-32">
-                <div className="flex items-center gap-4 mb-8">
+                <div className="flex items-center gap-4 mb-4 md:mb-8">
                   <div className="w-12 h-px bg-primary/50" />
                   <span className="text-primary text-xs tracking-[0.4em] font-display uppercase">Apply Now</span>
                 </div>
                 <h2 className="font-display text-4xl md:text-6xl text-foreground mb-6">لنبدأ<br/>الحوار.</h2>
-                <p className="text-muted-foreground leading-relaxed text-lg mb-12 max-w-sm">
+                <p className="text-muted-foreground leading-relaxed text-lg mb-4 md:mb-12 max-w-sm">
                   إذا كنت ترى أن أسلوبك يتناغم مع رؤيتنا، فلا تتردد في مشاركة أعمالك معنا. نحن نقرأ كل طلب بعناية.
                 </p>
               </div>
@@ -168,7 +168,7 @@ function JobsPage() {
                   </p>
                 </div>
               ) : (
-                <form onSubmit={onSubmit} className="flex flex-col gap-10">
+                <form onSubmit={onSubmit} className="flex flex-col gap-8 md:gap-10">
                   <div className="grid sm:grid-cols-2 gap-10">
                     <div className="relative group">
                       <input id="j-name" required value={form.name} onChange={(e) => set("name", e.target.value)}

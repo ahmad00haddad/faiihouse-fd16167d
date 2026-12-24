@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import LazyImage from "@/components/LazyImage";
 import { CATEGORY, focusOf, phoneSlots, tileImage, wallSlots, type Work } from "@/data/work-layout";
 
@@ -28,32 +28,58 @@ export function WorkTile({ work, banner = false }: { work: Work; banner?: boolea
   );
 }
 
-/** Straight wall of stills in uneven sizes. */
-export default function WorkWall({ works, home = false }: { works: Work[]; home?: boolean }) {
+/** Works added per tap on phones. Whole blocks of the phone layout, so no gaps. */
+const PHONE_STEP = 7;
+
+/** Straight wall of stills in uneven sizes. Phones start with `phoneLimit` works. */
+export default function WorkWall({
+  works,
+  home = false,
+  phoneLimit,
+}: {
+  works: Work[];
+  home?: boolean;
+  phoneLimit: number;
+}) {
+  const [shown, setShown] = useState(phoneLimit);
   const wide = wallSlots(works.length, home);
   const phone = phoneSlots(works.length);
+  const left = works.length - shown;
   return (
-    <div className="work-wall">
-      {works.map((w, i) => {
-        const [c, cs, r, rs] = wide[i];
-        const [pc, pcs, pr, prs] = phone[i];
-        return (
-          <div
-            key={w.title + i}
-            className="work-cell"
-            style={
-              {
-                "--c": `${c} / span ${cs}`,
-                "--r": `${r} / span ${rs}`,
-                "--pc": `${pc} / span ${pcs}`,
-                "--pr": `${pr} / span ${prs}`,
-              } as CSSProperties
-            }
+    <>
+      <div className="work-wall">
+        {works.map((w, i) => {
+          const [c, cs, r, rs] = wide[i];
+          const [pc, pcs, pr, prs] = phone[i];
+          return (
+            <div
+              key={w.title + i}
+              className={`work-cell ${i < shown ? "" : "max-lg:hidden"}`}
+              style={
+                {
+                  "--c": `${c} / span ${cs}`,
+                  "--r": `${r} / span ${rs}`,
+                  "--pc": `${pc} / span ${pcs}`,
+                  "--pr": `${pr} / span ${prs}`,
+                } as CSSProperties
+              }
+            >
+              <WorkTile work={w} />
+            </div>
+          );
+        })}
+      </div>
+      {left > 0 && (
+        <div className="lg:hidden mt-5 text-center">
+          <button
+            type="button"
+            className="plaque plaque-line"
+            onClick={() => setShown((n) => n + PHONE_STEP)}
           >
-            <WorkTile work={w} />
-          </div>
-        );
-      })}
-    </div>
+            اعرض أعمال أكثر
+          </button>
+        </div>
+      )}
+    </>
   );
 }

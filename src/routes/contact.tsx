@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
+import Fold from "@/components/Fold";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Reveal from "@/components/Reveal";
@@ -27,7 +28,9 @@ function ContactPage() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [refCode] = useState(() => `FH-${Math.floor(100000 + Math.random() * 900000)}`);
+  // Random, so it is made after hydration: the server cannot render the same number.
+  const [refCode, setRefCode] = useState("");
+  useEffect(() => setRefCode(`FH-${Math.floor(100000 + Math.random() * 900000)}`), []);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,7 +57,7 @@ function ContactPage() {
     <div className="min-h-screen bg-background overflow-x-hidden">
       <SiteHeader />
 
-      <section className="pt-40 pb-16 px-6 lg:px-10 relative grain">
+      <section className="pt-28 md:pt-40 pb-6 md:pb-16 px-6 lg:px-10 relative grain">
         <div className="max-w-6xl mx-auto">
           <Reveal>
             <div className="text-xs tracking-[0.4em] text-primary mb-6">— GET IN TOUCH</div>
@@ -63,15 +66,15 @@ function ContactPage() {
             </h1>
           </Reveal>
           <Reveal delay={200}>
-            <p className="mt-8 text-lg text-muted-foreground max-w-2xl">
+            <p className="mt-4 md:mt-8 text-lg text-muted-foreground max-w-2xl">
               نحن فريلانسر — متاحون في كل الأوقات. أرسل لنا فكرتك متى ما جاءتك، وسنعود إليك بأقرب وقت.
             </p>
           </Reveal>
         </div>
       </section>
 
-      <section className="pb-28 px-6 lg:px-10">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-5 gap-10">
+      <section className="pb-6 md:pb-28 px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-5 gap-4 md:gap-10">
           {/* LEFT — Cinema Ticket */}
           <div className="lg:col-span-2">
             <Reveal>
@@ -85,6 +88,7 @@ function ContactPage() {
 
                 <div className="ticket-divider" />
 
+                <Fold as="div" title={<span className="md:hidden font-display text-2xl">معلومات التواصل</span>}>
                 <div className="space-y-5">
                   {info.map(({ Icon, title, value }) => (
                     <div key={title} className="group flex items-start gap-4">
@@ -98,6 +102,7 @@ function ContactPage() {
                     </div>
                   ))}
                 </div>
+                </Fold>
 
                 <div className="ticket-divider" />
 

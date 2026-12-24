@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import Fold from "@/components/Fold";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Reveal from "@/components/Reveal";
@@ -82,7 +83,7 @@ function AboutPage() {
       <SiteHeader />
 
       {/* Scene 1 + 2 — Overture merged with Manifesto */}
-      <section className="relative pt-28 pb-16 px-6 lg:px-10 grain vignette overflow-hidden">
+      <section className="relative pt-28 pb-10 md:pb-16 px-6 lg:px-10 grain vignette overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img src={banner} alt="" className="w-full h-full object-cover opacity-15" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background" />
@@ -97,10 +98,10 @@ function AboutPage() {
             <SplitText text="ورؤية واحدة." as="span" className="inline text-primary" delay={200} />
           </h1>
 
-          <div className="mt-12 h-px w-full bg-border" />
+          <div className="mt-6 md:mt-12 h-px w-full bg-border" />
 
           <Reveal delay={300}>
-            <div className="mt-12 mb-6 text-xs tracking-[0.4em] text-primary">— SCENE 02 · MANIFESTO</div>
+            <div className="mt-6 md:mt-12 mb-4 md:mb-6 text-xs tracking-[0.4em] text-primary">— SCENE 02 · MANIFESTO</div>
           </Reveal>
           <ManifestoParagraph text={about.body} />
         </div>
@@ -118,28 +119,29 @@ function AboutPage() {
       </div>
 
       {/* Scene 3 — Two Pillars */}
-      <section className="relative py-20 px-6 lg:px-10">
+      <section className="relative py-8 md:py-20 px-6 lg:px-10">
         <div className="max-w-5xl mx-auto">
           <Reveal>
-            <div className="text-xs tracking-[0.4em] text-primary mb-10">— SCENE 03 · TWO PILLARS</div>
+            <div className="text-xs tracking-[0.4em] text-primary mb-5 md:mb-10">— SCENE 03 · TWO PILLARS</div>
           </Reveal>
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 gap-2 md:gap-6">
             {[
               { num: "01", label: "OUR GOALS", title: "أهدافنا", body: about.goals },
               { num: "02", label: "OUR AMBITION", title: "طموحاتنا", body: about.ambition },
             ].map((p, i) => (
               <Reveal key={p.num} delay={i * 150}>
-                <div className="grain-card relative p-7 md:p-9 h-full rounded-2xl border border-border transition-transform duration-500 hover:-translate-y-1">
+                <div className="grain-card relative px-4 py-1 md:p-9 h-full rounded-2xl border border-border transition-transform duration-500 hover:-translate-y-1">
                   <div
-                    className="font-display leading-none absolute top-5 left-6 select-none pointer-events-none"
+                    className="hidden md:block font-display leading-none absolute top-5 left-6 select-none pointer-events-none"
                     style={{ fontSize: "3.75rem", color: "transparent", WebkitTextStroke: "1px var(--primary)", opacity: 0.3 }}
                   >
                     {p.num}
                   </div>
                   <div className="relative z-10">
-                    <div className="text-xs tracking-[0.35em] text-primary mb-3">— {p.label}</div>
-                    <h2 className="font-display text-3xl md:text-5xl text-foreground mb-4">{p.title}</h2>
-                    <p className="text-muted-foreground leading-relaxed text-base whitespace-pre-line">{p.body}</p>
+                    <div className="hidden md:block text-xs tracking-[0.35em] text-primary mb-3">— {p.label}</div>
+                    <Fold as="h2" title={p.title} titleClassName="font-display text-3xl md:text-5xl text-foreground md:mb-4">
+                      <p className="text-muted-foreground leading-relaxed text-base whitespace-pre-line">{p.body}</p>
+                    </Fold>
                   </div>
                 </div>
               </Reveal>
@@ -149,7 +151,7 @@ function AboutPage() {
       </section>
 
       {/* Founder */}
-      <section className="pb-20 px-6 lg:px-10">
+      <section className="pb-10 md:pb-20 px-6 lg:px-10">
         <div className="max-w-5xl mx-auto">
           <Reveal>
             <div className="text-xs tracking-[0.35em] text-primary mb-3">— FOUNDER</div>
@@ -170,7 +172,7 @@ function AboutPage() {
       </section>
 
       {/* Scene 4 — Signature CTA */}
-      <section className="relative py-20 px-6 lg:px-10 border-t border-border overflow-hidden">
+      <section className="relative py-10 md:py-20 px-6 lg:px-10 border-t border-border overflow-hidden">
         <div className="max-w-5xl mx-auto text-center relative">
           <Reveal>
             <div className="text-xs tracking-[0.4em] text-primary mb-6">— SCENE 04 · CUT TO YOU</div>

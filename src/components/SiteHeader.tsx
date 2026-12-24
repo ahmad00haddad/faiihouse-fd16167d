@@ -56,16 +56,17 @@ export default function SiteHeader() {
               </Link>
             );
           })}
-          {(scrolled || location.pathname !== "/") && (
-            <a
-              href="/quote-builder/index.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ms-3 plaque plaque-small plaque-brick"
-            >
-              احسب تسعيرتك
-            </a>
-          )}
+          <a
+            href="/quote-builder/index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ms-3 plaque plaque-small plaque-brick"
+          >
+            احسب تسعيرتك
+          </a>
+          <Link to="/contact" className="ms-2 plaque plaque-small plaque-orange">
+            ابدأ مشروعك
+          </Link>
         </nav>
 
         <button
@@ -92,6 +93,9 @@ export default function SiteHeader() {
             <a href="/quote-builder/index.html" target="_blank" rel="noopener noreferrer" className="plaque plaque-brick mt-4">
               احسب تسعيرتك
             </a>
+            <Link to="/contact" className="plaque plaque-orange mt-2">
+              ابدأ مشروعك
+            </Link>
           </nav>
         </div>
       )}

@@ -770,3 +770,44 @@ h1.font-display, h2.font-display { line-height: 1.25; }
   .film-grain, .sign-in { animation: none; }
   .work-still { transition: none !important; }
 }
+
+/* Folds: closed rows on phones, plain open content from md up */
+.fold-head { display: block; text-align: start; }
+@media (max-width: 767px) {
+  .fold-head {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    width: 100%;
+    min-height: 3.5rem;
+    cursor: pointer;
+  }
+  .fold-head::after {
+    content: "";
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-inline-start: auto;
+    margin-inline-end: 0.3rem;
+    border: solid var(--primary);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform 0.3s var(--ease-cinematic);
+  }
+  .fold[data-open="true"] .fold-head::after { transform: translateY(20%) rotate(225deg); }
+  .fold-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 0.35s var(--ease-cinematic), visibility 0s 0.35s;
+  }
+  .fold[data-open="true"] .fold-panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows 0.35s var(--ease-cinematic), visibility 0s;
+  }
+  .fold-body { min-height: 0; overflow: hidden; }
+  .fold[data-open="true"] .fold-body { padding-bottom: 1.1rem; }
+}
+.fold-head:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .fold-panel, .fold-head::after { transition: none !important; } }
