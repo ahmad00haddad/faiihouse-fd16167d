@@ -91,6 +91,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         // og:url and canonical belong to each page, so they are not set here.
         ...base.meta.filter((m) => !("property" in m && m.property === "og:url")),
         { name: "author", content: "Faii House" },
+        { name: "theme-color", content: "#110C08" },
+        { name: "apple-mobile-web-app-title", content: "فَيّ هاوس" },
         { property: "og:type", content: "website" },
         { property: "og:site_name", content: "Faii House" },
         { property: "og:locale", content: "ar_JO" },
@@ -100,6 +102,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { rel: "stylesheet", href: appCss },
         { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/SFMada-ar.woff2", crossOrigin: "anonymous" as const },
         { rel: "icon", href: "/favicon.ico" },
+        { rel: "manifest", href: "/manifest.json" },
+        { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
       ],
       scripts: [
         jsonLd({
