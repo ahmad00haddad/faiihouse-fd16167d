@@ -6,8 +6,7 @@ import type { SiteContent } from "@/data/site";
 export const SITE_URL = "https://faiihouse.lovable.app";
 const BUSINESS_ID = `${SITE_URL}/#business`;
 
-const DEFAULT_IMAGE =
-  "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/38db9503-92cf-45ef-aaa9-1eb7830e75cc";
+const DEFAULT_IMAGE = "/faii/og-image.jpg";
 
 export const absoluteUrl = (path: string) =>
   /^https?:\/\//.test(path) ? path : `${SITE_URL}${path.startsWith("/") ? "" : "/"}${path}`;
@@ -20,10 +19,12 @@ export function pageMeta({ path, title, description }: { path: string; title: st
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:url", content: absoluteUrl(path) },
-      { property: "og:image", content: DEFAULT_IMAGE },
+      { property: "og:image", content: absoluteUrl(DEFAULT_IMAGE) },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      { name: "twitter:image", content: DEFAULT_IMAGE },
+      { name: "twitter:image", content: absoluteUrl(DEFAULT_IMAGE) },
     ],
     links: [{ rel: "canonical", href: absoluteUrl(path) }],
   };
